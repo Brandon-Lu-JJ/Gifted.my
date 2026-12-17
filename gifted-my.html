@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIFTED — Gift desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f3;
+      --surface: #ffffff;
+      --ink: #161616;
+      --muted: #5f5c57;
+      --line: #e4e1db;
+      --sale: #9a3412;
+      --soft: #efece6;
+      --shadow: 0 24px 60px rgba(22, 22, 22, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    button, input, select { font-family: inherit; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .announce {
+      background: var(--ink);
+      color: #f6f5f3;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 9px 16px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 245, 243, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 22px;
+      align-items: center;
+    }
+    .logo {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .logo span { color: #8a8175; font-weight: 500; }
+    .menu {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .menu button, .chip, .text-btn, .icon-btn {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .menu button {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .menu button.active, .chip.active { background: var(--ink); color: #fff; }
+    .tools { display: flex; align-items: center; gap: 8px; }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      min-width: 220px;
+    }
+    .search input {
+      border: 0;
+      outline: 0;
+      width: 100%;
+      background: transparent;
+      font-size: 0.9rem;
+    }
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 1rem;
+    }
+    .count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      min-width: 18px;
+      height: 18px;
+      font-size: 0.68rem;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 24px 80px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .hero-copy { padding: 48px 44px; align-self: center; }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      font-family: Newsreader, Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+      margin: 12px 0 16px;
+    }
+    .hero p { color: var(--muted); max-width: 46ch; margin: 0 0 22px; }
+    .hero-photo {
+      background: #eceae6;
+      min-height: 420px;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      align-items: end;
+      justify-content: space-between;
+      margin: 8px 0 18px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .budget {
+      min-width: 220px;
+    }
+    .budget-top, .bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+    }
+    .budget label, .field label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    input[type="range"] { width: 100%; accent-color: var(--ink); }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 600; }
+    select {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .media {
+      position: relative;
+      aspect-ratio: 1;
+      background: #f3f1ed;
+      cursor: pointer;
+    }
+    .media img { width: 100%; height: 100%; object-fit: contain; }
+    .flag {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+    }
+    .flag.sale { background: #fff7ed; color: var(--sale); border-color: #fed7aa; }
+    .heart {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+    }
+    .heart.on { color: #be123c; }
+    .body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .brand {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .title { font-size: 1rem; font-weight: 650; letter-spacing: -0.02em; margin: 0; }
+    .prices { display: flex; gap: 8px; align-items: baseline; }
+    .price { font-weight: 700; }
+    .was { color: var(--muted); text-decoration: line-through; font-size: 0.86rem; }
+    .note { color: var(--muted); font-size: 0.78rem; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .btn, .btn-dark, .btn-line {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--ink);
+    }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-line { background: #fff; color: var(--ink); }
+    .btn-dark:hover { background: #2b2b2b; }
+    .empty {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .backdrop, .drawer-back {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 22, 0.46);
+      z-index: 40;
+      display: none;
+    }
+    .backdrop.open, .drawer-back.open { display: block; }
+    .modal {
+      position: fixed;
+      z-index: 50;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(920px, calc(100% - 28px));
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      background: #fff;
+      border-radius: 18px;
+      display: none;
+    }
+    .modal.open { display: grid; grid-template-columns: 1fr 1fr; }
+    .modal-photo { background: #f3f1ed; min-height: 360px; }
+    .modal-photo img { width: 100%; height: 100%; object-fit: contain; min-height: 360px; }
+    .modal-copy { padding: 28px; }
+    .close {
+      float: right;
+      border: 0;
+      background: var(--soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .swatches, .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+    .swatch, .size {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .swatch.on, .size.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .qty {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .qty button, .qty span { width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: #fff; }
+    .qty button { cursor: pointer; }
+
+    .drawer {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(420px, 100%);
+      background: #fff;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: none; }
+    .drawer header, .drawer footer { padding: 18px 18px; border-bottom: 1px solid var(--line); }
+    .drawer footer { border-bottom: 0; border-top: 1px solid var(--line); }
+    .drawer h2 { font-family: Newsreader, Georgia, serif; font-weight: 500; margin: 0; }
+    .lines { flex: 1; overflow: auto; padding: 8px 18px 18px; }
+    .line {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .line img { width: 72px; height: 72px; object-fit: contain; background: #f3f1ed; border-radius: 8px; }
+    .line a { font-weight: 700; font-size: 0.82rem; }
+    footer.site {
+      border-top: 1px solid var(--line);
+      padding: 28px 24px 40px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    @media (max-width: 980px) {
+      .nav { grid-template-columns: 1fr auto; }
+      .menu { grid-column: 1 / -1; justify-content: flex-start; }
+      .hero, .modal.open { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search { min-width: 0; width: 140px; }
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-copy { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announce">Every buy button opens that product on the brand’s own website. GIFTED does not take payment.</div>
+  <header>
+    <div class="nav">
+      <a class="logo" href="#shop">GIFTED <span>MY</span></a>
+      <nav class="menu" aria-label="Collections">
+        <button type="button" data-cat="all" class="active">All gifts</button>
+        <button type="button" data-cat="clothes">Clothes</button>
+        <button type="button" data-cat="gym">Gym</button>
+        <button type="button" data-cat="tech">Tech</button>
+        <button type="button" data-cat="home">Home</button>
+      </nav>
+      <div class="tools">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Search gifts" />
+        </label>
+        <button class="icon-btn" id="openSaved" type="button" aria-label="Saved">♡<span class="count" id="savedCount">0</span></button>
+        <button class="icon-btn" id="openCart" type="button" aria-label="Shortlist">▣<span class="count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="shop">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Malaysia gift desk</div>
+        <h1>Real products. Real shelves.</h1>
+        <p>Browse photos taken from the brands themselves. Filter by budget in ringgit, save a shortlist, then finish the purchase on Uniqlo, LIFT ONYX, Sony Store Malaysia, Bath &amp; Body Works Malaysia, or Anker.</p>
+        <button class="btn-dark" type="button" id="jumpGrid">Browse the full desk</button>
+      </div>
+      <div class="hero-photo">
+        <img src="products/uq_465185_09.jpg" alt="Uniqlo AIRism oversized black T-shirt on a light grey background" />
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filters">
+      <div>
+        <div class="chips" id="brands"></div>
+      </div>
+      <div class="budget">
+        <div class="budget-top">
+          <label for="budget">Max budget</label>
+          <strong id="budgetLabel">RM 1,600</strong>
+        </div>
+        <input id="budget" type="range" min="50" max="1600" step="10" value="1600" />
+      </div>
+      <label class="check"><input id="localOnly" type="checkbox" /> Ships from a Malaysia store</label>
+      <div class="field">
+        <label for="sort">Sort</label><br />
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price, low to high</option>
+          <option value="price-desc">Price, high to low</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="bar">
+      <h2 id="resultsTitle" style="font-family:Newsreader,Georgia,serif;font-weight:500;margin:0 0 14px;">All gifts</h2>
+      <div class="note" id="resultsMeta"></div>
+    </div>
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <div class="backdrop" id="backdrop"></div>
+  <article class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></article>
+
+  <div class="drawer-back" id="drawerBack"></div>
+  <aside class="drawer" id="drawer" aria-label="Shortlist">
+    <header style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 id="drawerTitle">Shortlist</h2>
+      <button class="close" id="closeDrawer" type="button" aria-label="Close">×</button>
+    </header>
+    <div class="lines" id="drawerLines"></div>
+    <footer>
+      <p class="note" id="drawerNote"></p>
+    </footer>
+  </aside>
+
+  <footer class="site">
+    Prices were read from brand pages and store feeds on 17 December 2026. Promotions move. The product page is the price you pay.
+    US-dollar items use RM 4.45 per US$1 only so the budget slider can include them. Anker charges US dollars on anker.com.
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: "airism",
+        title: "AIRism Cotton Oversized Crew Neck T-Shirt",
+        brand: "Uniqlo",
+        category: "clothes",
+        price: 59.9,
+        currency: "MYR",
+        local: true,
+        store: "Uniqlo Malaysia",
+        url: "https://www.uniqlo.com/my/en/products/E465185-000/00",
+        desc: "Oversized half-sleeve crew in AIRism cotton. Listed at RM 59.90 on the Uniqlo Malaysia AIRism tops page.",
+        colors: [
+          { name: "Black", image: "products/uq_465185_09.jpg" },
+          { name: "White", image: "products/uq_465185_00.jpg" }
+        ],
+        sizes: ["XS", "S", "M", "L", "XL", "XXL"]
+      },
+      {
+        id: "round-bag",
+        title: "Round Mini Shoulder Bag, 4L",
+        brand: "Uniqlo",
+        category: "clothes",
+        price: 59.9,
+        currency: "MYR",
+        local: true,
+        store: "Uniqlo Malaysia",
+        url: "https://www.uniqlo.com/my/en/products/E481610-000/00",
+        desc: "Nylon round mini shoulder bag, about 4 litres, with a water-repellent finish. RM 59.90 on a Uniqlo Malaysia listing from 15 November 2026. Selected colours go on promotion.",
+        colors: [{ name: "As shown", image: "products/uq_481610_sub11.jpg" }],
+        sizes: ["One size"]
+      },
+      {
+        id: "heattech",
+        title: "HEATTECH Extra Warm Cashmere Blend Crew Neck",
+        brand: "Uniqlo",
+        category: "clothes",
+        price: 79.9,
+        currency: "MYR",
+        local: true,
+        store: "Uniqlo Malaysia",
+        url: "https://www.uniqlo.com/my/en/products/E481441-000/00",
+        desc: "Long-sleeve extra-warm HEATTECH with a cashmere blend. Regular price RM 79.90 on a Uniqlo Malaysia listing from 15 November 2026.",
+        colors: [{ name: "Black", image: "products/uq_481441_sub14.jpg" }],
+        sizes: ["XS", "S", "M", "L", "XL"]
+      },
+      {
+        id: "forged",
+        title: "VOLTRIX Forged Tee",
+        brand: "LIFT ONYX",
+        category: "gym",
+        price: 169.9,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/voltrix-forged-tee",
+        desc: "Graphic training tee. RM 169.90 and in stock on the LIFT ONYX product feed.",
+        colors: [{ name: "Black", image: "products/onyx_voltrix-forged-tee_0.png" }],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: "static",
+        title: "VOLTRIX Static Tee",
+        brand: "LIFT ONYX",
+        category: "gym",
+        price: 159.9,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/voltrix-static-tee",
+        desc: "Graphic training tee. RM 159.90 and in stock on the LIFT ONYX product feed.",
+        colors: [{ name: "Black", image: "products/onyx_voltrix-static-tee_0.png" }],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: "tank",
+        title: "VOLTRIX Night Muscle Tank",
+        brand: "LIFT ONYX",
+        category: "gym",
+        price: 129.9,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/voltrix-night-muscle-tank",
+        desc: "Training tank. RM 129.90 and in stock on the LIFT ONYX product feed.",
+        colors: [{ name: "As shown", image: "products/onyx_voltrix-night-muscle-tank_0.png" }],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: "pants",
+        title: "VOLTRIX Night Sweatpants",
+        brand: "LIFT ONYX",
+        category: "gym",
+        price: 219.9,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/voltrix-night-sweatpants",
+        desc: "Night sweatpants. RM 219.90 and in stock on the LIFT ONYX product feed.",
+        colors: [{ name: "As shown", image: "products/onyx_voltrix-night-sweatpants_0.png" }],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: "socks",
+        title: "STEELIXX Crew Socks, 2 pairs",
+        brand: "LIFT ONYX",
+        category: "gym",
+        price: 59.9,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/steelixx-crew-socks",
+        desc: "Two-pair crew sock pack. RM 59.90 and in stock on the LIFT ONYX product feed.",
+        colors: [{ name: "As shown", image: "products/onyx_steelixx-crew-socks_0.png" }],
+        sizes: ["One size"]
+      },
+      {
+        id: "petite",
+        title: "ONYX Petite Bag",
+        brand: "LIFT ONYX",
+        category: "gym",
+        price: 139.9,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/onyx-petite-bag",
+        desc: "Compact gym bag. RM 139.90 and in stock on the LIFT ONYX product feed.",
+        colors: [{ name: "Mist", image: "products/onyx_onyx-petite-bag_0.png" }],
+        sizes: ["One size"]
+      },
+      {
+        id: "grips",
+        title: "ONYX Grips",
+        brand: "LIFT ONYX",
+        category: "gym",
+        price: 79.9,
+        compare: 89,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/onyx-grips",
+        desc: "Lifting grips. RM 79.90, down from RM 89.00, and in stock on the LIFT ONYX product feed.",
+        colors: [{ name: "Black", image: "products/onyx_onyx-grips_0.png" }],
+        sizes: ["S", "M", "L"]
+      },
+      {
+        id: "bottle",
+        title: "ONYX Bottle 2.0",
+        brand: "LIFT ONYX",
+        category: "home",
+        price: 89.9,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/onyx-bottle-2-0",
+        desc: "Training bottle. RM 89.90 and in stock on the LIFT ONYX product feed.",
+        colors: [{ name: "Black", image: "products/onyx_onyx-bottle-2-0_0.png" }],
+        sizes: ["One size"]
+      },
+      {
+        id: "flask",
+        title: "ONYX Flask Pro, 710ml",
+        brand: "LIFT ONYX",
+        category: "home",
+        price: 159.9,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/onyx-flask-pro",
+        desc: "710ml flask. RM 159.90 and in stock on the LIFT ONYX product feed.",
+        colors: [{ name: "As shown", image: "products/onyx_onyx-flask-pro_0.png" }],
+        sizes: ["710ml"]
+      },
+      {
+        id: "essential",
+        title: "Essential Lift Set",
+        brand: "LIFT ONYX",
+        category: "gym",
+        price: 199,
+        compare: 229.7,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/essential-lift-set",
+        desc: "Bottle, grips, and socks bundled at RM 199.00, down from RM 229.70 on the brand’s own product photo. In stock on the product feed.",
+        colors: [{ name: "Set", image: "products/onyx_essential-lift-set_0.png" }],
+        sizes: ["One set"]
+      },
+      {
+        id: "hydration",
+        title: "Hydration Duo Set",
+        brand: "LIFT ONYX",
+        category: "home",
+        price: 219,
+        compare: 264.8,
+        currency: "MYR",
+        local: true,
+        store: "liftonyx.com",
+        url: "https://liftonyx.com/products/hydration-duo-set",
+        desc: "Two-bottle set at RM 219.00, down from RM 264.80 on the brand’s own product photo. In stock on the product feed.",
+        colors: [{ name: "Set", image: "products/onyx_hydration-duo-set_0.png" }],
+        sizes: ["One set"]
+      },
+      {
+        id: "ier",
+        title: "IER-EX15C USB-C In-ear Headphones",
+        brand: "Sony",
+        category: "tech",
+        price: 99,
+        currency: "MYR",
+        local: true,
+        store: "Sony Store Online Malaysia",
+        url: "https://store.sony.com.my/products/ier-ex15c",
+        desc: "Wired USB-C earphones. RM 99.00 on the Sony Store Online Malaysia product feed.",
+        colors: [{ name: "Black", image: "products/sony_ier.jpg" }],
+        sizes: ["One size"]
+      },
+      {
+        id: "pulse",
+        title: "PlayStation PULSE Explore Wireless Earbuds",
+        brand: "Sony",
+        category: "tech",
+        price: 789,
+        currency: "MYR",
+        local: true,
+        store: "Sony Store Online Malaysia",
+        url: "https://store.sony.com.my/products/playstation-pulse-explore™-wireless-earbuds",
+        desc: "Wireless earbuds for PS5, PC, and mobile. RM 789.00 on the Sony Store Online Malaysia product feed.",
+        colors: [{ name: "White", image: "products/sony_pulse.jpg" }],
+        sizes: ["One size"]
+      },
+      {
+        id: "xm6",
+        title: "WF-1000XM6 Wireless Earbuds",
+        brand: "Sony",
+        category: "tech",
+        price: 1199,
+        compare: 1599,
+        currency: "MYR",
+        local: true,
+        store: "Sony Store Online Malaysia",
+        url: "https://store.sony.com.my/products/wf-1000xm6",
+        desc: "Flagship wireless earbuds. RM 1,199.00, down from RM 1,599.00, on the Sony Store Online Malaysia product feed. The photo is the store’s current product image, including its gift offer.",
+        colors: [{ name: "As shown", image: "products/sony_wf1000xm6.jpg" }],
+        sizes: ["One size"]
+      },
+      {
+        id: "mint",
+        title: "Eucalyptus Mint 3-Wick Candle",
+        brand: "Bath & Body Works",
+        category: "home",
+        price: 169,
+        currency: "MYR",
+        local: true,
+        store: "Bath & Body Works Malaysia",
+        url: "https://www.bathandbodyworks.com.my/p/eucalyptus-mint-3-wick-candle-28013584.html",
+        desc: "14.5 oz soy-wax blend candle. RM 169.00 and listed in stock on Bath & Body Works Malaysia.",
+        colors: [{ name: "Eucalyptus Mint", image: "products/bbw_mint.jpg" }],
+        sizes: ["14.5 oz"]
+      },
+      {
+        id: "snow",
+        title: "Eucalyptus Snowfall 3-Wick Candle",
+        brand: "Bath & Body Works",
+        category: "home",
+        price: 84.5,
+        compare: 169,
+        currency: "MYR",
+        local: true,
+        store: "Bath & Body Works Malaysia",
+        url: "https://www.bathandbodyworks.com.my/p/eucalyptus-snowfall-3-wick-candle-28020683.html",
+        desc: "14.5 oz candle. RM 84.50, down from RM 169.00, and listed in stock on Bath & Body Works Malaysia.",
+        colors: [{ name: "Eucalyptus Snowfall", image: "products/bbw_snow.jpg" }],
+        sizes: ["14.5 oz"]
+      },
+      {
+        id: "anker",
+        title: "MagGo Power Bank, 10,000mAh",
+        brand: "Anker",
+        category: "tech",
+        price: 400.46,
+        priceUsd: 89.99,
+        currency: "USD",
+        local: false,
+        store: "Anker",
+        url: "https://www.anker.com/products/a1654-maggo-10000mah-qi2-power-bank-magsafe-compatible",
+        desc: "Qi2 magnetic 10,000mAh power bank with a kickstand. US$89.99 on Anker’s US product page. The budget slider treats that as about RM 400. Confirm whether Anker ships to your address before you pay.",
+        colors: [{ name: "Black", image: "products/anker_maggo.png", bg: "#111111" }],
+        sizes: ["10,000mAh"]
+      }
+    ];
+
+    const state = {
+      category: "all",
+      brand: "all",
+      budget: 1600,
+      localOnly: false,
+      sort: "featured",
+      query: "",
+      saved: JSON.parse(localStorage.getItem("gifted_saved") || "[]"),
+      cart: JSON.parse(localStorage.getItem("gifted_cart") || "[]"),
+      drawer: null,
+      modalId: null,
+      color: 0,
+      size: null,
+      qty: 1
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const rm = (n) => `RM ${Number(n).toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const labelPrice = (p) => p.currency === "USD" ? `US$${p.priceUsd.toFixed(2)}` : rm(p.price);
+    const budgetPrice = (p) => p.price;
+
+    function persist() {
+      localStorage.setItem("gifted_saved", JSON.stringify(state.saved));
+      localStorage.setItem("gifted_cart", JSON.stringify(state.cart));
+      $("savedCount").textContent = state.saved.length;
+      $("cartCount").textContent = state.cart.reduce((n, l) => n + l.qty, 0);
+    }
+
+    function matches(p) {
+      if (state.category !== "all" && p.category !== state.category) return false;
+      if (state.brand !== "all" && p.brand !== state.brand) return false;
+      if (budgetPrice(p) > state.budget) return false;
+      if (state.localOnly && !p.local) return false;
+      if (state.query) {
+        const hay = `${p.title} ${p.brand} ${p.category}`.toLowerCase();
+        if (!hay.includes(state.query)) return false;
+      }
+      return true;
+    }
+
+    function ordered() {
+      const list = PRODUCTS.filter(matches);
+      if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (state.sort === "name") list.sort((a, b) => a.title.localeCompare(b.title));
+      return list;
+    }
+
+    function renderBrands() {
+      const brands = ["all", ...new Set(PRODUCTS.map((p) => p.brand))];
+      $("brands").innerHTML = brands.map((b) =>
+        `<button class="chip ${state.brand === b ? "active" : ""}" type="button" data-brand="${b}">${b === "all" ? "All brands" : b}</button>`
+      ).join("");
+      $("brands").querySelectorAll("[data-brand]").forEach((btn) => {
+        btn.onclick = () => { state.brand = btn.dataset.brand; render(); };
+      });
+    }
+
+    function render() {
+      renderBrands();
+      $("budgetLabel").textContent = rm(state.budget);
+      document.querySelectorAll(".menu button").forEach((b) => b.classList.toggle("active", b.dataset.cat === state.category));
+      const items = ordered();
+      const names = { all: "All gifts", clothes: "Clothes", gym: "Gym", tech: "Tech", home: "Home" };
+      $("resultsTitle").textContent = names[state.category];
+      $("resultsMeta").textContent = `${items.length} product${items.length === 1 ? "" : "s"} within ${rm(state.budget)}`;
+      const grid = $("grid");
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty"><h3>Nothing in this cut of the desk</h3><p class="note">Raise the budget, clear the brand, or turn off the Malaysia-only switch.</p><button class="btn-line" id="reset" type="button">Reset filters</button></div>`;
+        $("reset").onclick = () => {
+          state.category = "all"; state.brand = "all"; state.budget = 1600; state.localOnly = false; state.query = ""; state.sort = "featured";
+          $("budget").value = 1600; $("localOnly").checked = false; $("search").value = ""; $("sort").value = "featured";
+          render();
+        };
+        return;
+      }
+      grid.innerHTML = items.map((p) => {
+        const saved = state.saved.includes(p.id);
+        const img = p.colors[0].image;
+        const bg = p.colors[0].bg || "#f3f1ed";
+        return `<article class="card">
+          <div class="media" style="background:${bg}" data-open="${p.id}">
+            ${p.compare ? `<span class="flag sale">Sale</span>` : `<span class="flag">${p.local ? "Malaysia" : "International"}</span>`}
+            <button class="heart ${saved ? "on" : ""}" type="button" data-save="${p.id}" aria-label="Save">${saved ? "♥" : "♡"}</button>
+            <img src="${img}" alt="${p.title}" />
+          </div>
+          <div class="body">
+            <div class="brand">${p.brand}</div>
+            <h3 class="title">${p.title}</h3>
+            <div class="prices"><span class="price">${labelPrice(p)}</span>${p.compare ? `<span class="was">${rm(p.compare)}</span>` : ""}</div>
+            <div class="note">${p.store}</div>
+            <div class="actions">
+              <button class="btn-line" type="button" data-open="${p.id}">Quick view</button>
+              <a class="btn-dark" href="${p.url}" target="_blank" rel="noopener noreferrer">Buy</a>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-save]").forEach((btn) => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.save;
+          state.saved = state.saved.includes(id) ? state.saved.filter((x) => x !== id) : [...state.saved, id];
+          persist();
+          render();
+        };
+      });
+      grid.querySelectorAll("[data-open]").forEach((el) => {
+        el.onclick = () => openModal(el.dataset.open);
+      });
+    }
+
+    function openModal(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      state.modalId = id;
+      state.color = 0;
+      state.size = p.sizes[0];
+      state.qty = 1;
+      drawModal();
+      $("backdrop").classList.add("open");
+      $("modal").classList.add("open");
+    }
+
+    function drawModal() {
+      const p = PRODUCTS.find((x) => x.id === state.modalId);
+      const color = p.colors[state.color];
+      $("modal").innerHTML = `
+        <div class="modal-photo" style="background:${color.bg || "#f3f1ed"}">
+          <img src="${color.image}" alt="${p.title}, ${color.name}" />
+        </div>
+        <div class="modal-copy">
+          <button class="close" id="closeModal" type="button" aria-label="Close">×</button>
+          <div class="brand">${p.brand}</div>
+          <h2 id="modalTitle" style="font-family:Newsreader,Georgia,serif;font-weight:500;font-size:2rem;letter-spacing:-0.03em;margin:6px 0;">${p.title}</h2>
+          <div class="prices"><span class="price" style="font-size:1.2rem">${labelPrice(p)}</span>${p.compare ? `<span class="was">${rm(p.compare)}</span>` : ""}</div>
+          ${p.currency === "USD" ? `<div class="note">About ${rm(p.price)} for the budget filter. You pay US$${p.priceUsd.toFixed(2)} on Anker.</div>` : ""}
+          <p class="note">${p.desc}</p>
+          <div class="brand">Colour</div>
+          <div class="swatches">${p.colors.map((c, i) => `<button class="swatch ${i === state.color ? "on" : ""}" type="button" data-color="${i}">${c.name}</button>`).join("")}</div>
+          <div class="brand">Size</div>
+          <div class="sizes">${p.sizes.map((s) => `<button class="size ${s === state.size ? "on" : ""}" type="button" data-size="${s}">${s}</button>`).join("")}</div>
+          <div class="qty">
+            <button type="button" id="qtyMinus">−</button>
+            <span>${state.qty}</span>
+            <button type="button" id="qtyPlus">+</button>
+          </div>
+          <div class="actions">
+            <button class="btn-line" id="addShort" type="button">Add to shortlist</button>
+            <a class="btn-dark" href="${p.url}" target="_blank" rel="noopener noreferrer">Buy at ${p.store}</a>
+          </div>
+          <p class="note" style="margin-top:12px;">Size and colour are notes for you. Stock and the final price are confirmed on ${p.store}.</p>
+        </div>`;
+      $("closeModal").onclick = closeModal;
+      $("modal").querySelectorAll("[data-color]").forEach((b) => b.onclick = () => { state.color = Number(b.dataset.color); drawModal(); });
+      $("modal").querySelectorAll("[data-size]").forEach((b) => b.onclick = () => { state.size = b.dataset.size; drawModal(); });
+      $("qtyMinus").onclick = () => { state.qty = Math.max(1, state.qty - 1); drawModal(); };
+      $("qtyPlus").onclick = () => { state.qty += 1; drawModal(); };
+      $("addShort").onclick = () => {
+        state.cart.push({
+          id: p.id + "-" + Date.now(),
+          productId: p.id,
+          title: p.title,
+          priceLabel: labelPrice(p),
+          color: p.colors[state.color].name,
+          size: state.size,
+          qty: state.qty,
+          image: p.colors[state.color].image,
+          url: p.url,
+          store: p.store
+        });
+        persist();
+        closeModal();
+        openDrawer("cart");
+      };
+    }
+
+    function closeModal() {
+      $("backdrop").classList.remove("open");
+      $("modal").classList.remove("open");
+      state.modalId = null;
+    }
+
+    function openDrawer(mode) {
+      state.drawer = mode;
+      $("drawerTitle").textContent = mode === "saved" ? "Saved" : "Shortlist";
+      const lines = $("drawerLines");
+      if (mode === "saved") {
+        const items = PRODUCTS.filter((p) => state.saved.includes(p.id));
+        lines.innerHTML = items.length ? items.map((p) => `
+          <div class="line">
+            <img src="${p.colors[0].image}" alt="" />
+            <div>
+              <strong>${p.title}</strong>
+              <div class="note">${labelPrice(p)} · ${p.store}</div>
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer">Open product page</a>
+              <div><button class="text-btn" type="button" data-unsave="${p.id}">Remove</button></div>
+            </div>
+          </div>`).join("") : `<p class="note">Nothing saved yet. Use the heart on a product.</p>`;
+        $("drawerNote").textContent = "Saved on this browser only.";
+        lines.querySelectorAll("[data-unsave]").forEach((b) => b.onclick = () => {
+          state.saved = state.saved.filter((id) => id !== b.dataset.unsave);
+          persist(); render(); openDrawer("saved");
+        });
+      } else {
+        lines.innerHTML = state.cart.length ? state.cart.map((l) => `
+          <div class="line">
+            <img src="${l.image}" alt="" />
+            <div>
+              <strong>${l.title}</strong>
+              <div class="note">${l.color} · ${l.size} · Qty ${l.qty}</div>
+              <div class="note">${l.priceLabel}</div>
+              <a href="${l.url}" target="_blank" rel="noopener noreferrer">Buy at ${l.store}</a>
+              <div><button class="text-btn" type="button" data-drop="${l.id}">Remove</button></div>
+            </div>
+          </div>`).join("") : `<p class="note">Your shortlist is empty. Add a gift from quick view, then open its product page to pay the brand.</p>`;
+        $("drawerNote").textContent = "This shortlist is not a checkout. Each link is that product’s own page.";
+        lines.querySelectorAll("[data-drop]").forEach((b) => b.onclick = () => {
+          state.cart = state.cart.filter((l) => l.id !== b.dataset.drop);
+          persist(); openDrawer("cart");
+        });
+      }
+      $("drawer").classList.add("open");
+      $("drawerBack").classList.add("open");
+    }
+
+    function closeDrawer() {
+      $("drawer").classList.remove("open");
+      $("drawerBack").classList.remove("open");
+    }
+
+    document.querySelectorAll(".menu button").forEach((b) => b.onclick = () => { state.category = b.dataset.cat; render(); });
+    $("budget").oninput = (e) => { state.budget = Number(e.target.value); render(); };
+    $("localOnly").onchange = (e) => { state.localOnly = e.target.checked; render(); };
+    $("sort").onchange = (e) => { state.sort = e.target.value; render(); };
+    $("search").oninput = (e) => { state.query = e.target.value.trim().toLowerCase(); render(); };
+    $("openSaved").onclick = () => openDrawer("saved");
+    $("openCart").onclick = () => openDrawer("cart");
+    $("closeDrawer").onclick = closeDrawer;
+    $("drawerBack").onclick = closeDrawer;
+    $("backdrop").onclick = closeModal;
+    $("jumpGrid").onclick = () => document.getElementById("grid").scrollIntoView({ behavior: "smooth" });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); closeDrawer(); } });
+
+    persist();
+    render();
+  </script>
+</body>
+</html>
